@@ -1,36 +1,72 @@
 # Pocket Futures
 
-Preview a week of wallet activity before committing to any of it.
+A two-week cash-flow planner for synthetic USDC and WETH. Compare an original schedule with an editable alternative, then inspect the Tevm receipt behind each projected balance.
 
-**In development.** This initial commit contains the product brief and an executable [Tevm](https://github.com/evmts/tevm) smoke test. The experience described below is the build target.
+**Development candidate.** Use fictitious data. This simulator does not connect to a wallet, accept keys, use RPC endpoints, or move real funds. The sample contract is permissionless and unsuitable for deployment.
 
-## The first minute
+## Can Friday rent clear?
 
-A freelancer has rent due Friday. Queue an invoice payment, a subscription and a token conversion. Move the invoice to Monday and see the exact action that no longer clears. Nothing leaves the simulator.
+1. Open the design invoice and move it to the following Monday.
+2. Compare Friday in both futures. The rent now exceeds the balance by 550 USDC.
+3. Open the failed payment and compare its receipt with the Monday deposit.
 
-## Run the engine check
+Choose **Find** or press **Ctrl+K** or **⌘K** for the field guide. Search for a control on the current screen and use the arrow keys and Enter to focus it. Focusing a control leaves the decision to activate it with you. Escape closes the guide.
 
-Use Node.js 24 and npm 11 in a fresh checkout. Installing dependencies requires network access. The test runs locally without a wallet, RPC endpoint, login or API key.
+## Run locally
+
+Use Node 24 and npm 11. From the project root run
 
 ```sh
-npm ci --ignore-scripts
-npm test
+npm ci --ignore-scripts --no-fund --no-audit
+npm run build
+npm start
 ```
 
-Expect one passing test. In one Tevm client a contract returns 42. A second client has no contract at that address. Replacing the first contract with reverting bytecode must make the call reject. See [the runnable example](test/baseline.test.mjs).
+Open http://127.0.0.1:4173. The server binds to loopback and only reads built files. Set PORT to change the port. A different origin, port or browser profile uses separate storage. Use HTTP locally, since opening index.html directly will not run the worker. No external network is needed after installing packages and the test browser.
 
-Keep the lockfile and the pinned Tevm, EthereumJS and viem versions together. If an import fails after dependencies change, restore the committed manifests and run a clean `npm ci --ignore-scripts`. Removing `node_modules` cleans up the install. This initial check saves no user state.
+## Walkthrough
 
-## Product scope
+![Planner with Friday selected and daily closing ribbon](docs/week.png)
 
-Create a calendar-based transaction composer with ABI decoding, recurring actions, multiple tokens and a before/after asset ledger. Replay the schedule on isolated Tevm clients with local fixture contracts, explicit time and fee assumptions. Offer two futures, a human-readable receipt, private local saves and export with redaction.
+1. Start in **Planner** with Friday, June 18 selected. The balance shown is the selected day's close, not a fiat valuation. Choose USDC or WETH in the token selector. Click the chart or any day to change the selection. With focus on a day, use the arrow keys or Home and End. The second week is available with the next-week arrow.
+2. Open **Apartment rent** to see the asset movement and expand **Decoded call & receipt**. The payment uses 1,400,000,000 base units. A Friday invoice first raises the available balance from 850 to 2,650 USDC. Rent leaves 1,250. The studio subscription separately takes 0.008 WETH.
+3. Choose **Move to Monday** in the sample. Alternatively edit Design invoice with the pencil, select Monday, June 21 and save. Edits apply to **What if**. Open **Compare** to inspect both futures on the selected date.
 
-## Interaction design
+![Comparison explaining Friday's shortfall](docs/comparison.png)
 
-A tactile mobile day planner with a cash-flow ribbon and expandable receipts. Let a user answer what changed on Friday with one tap.
+4. The late future has only 850 USDC at noon. Rent reverts, short by 550. The later subscription clears. Monday's deposit leaves 2,650 USDC because failed payments do not retry. The original remains unchanged. **Ledger** shows all 14 closing reads. Expand a date for transaction-level balances.
+5. **Add action** schedules income, a payment or a fixed-output swap. For example, choose 0.01 WETH in and 25 USDC out. Set the quote expiry before its scheduled time to test a revert. Daily and weekly repeats stop after the second Sunday. Editing an occurrence edits the whole series, including its first date.
+6. Use the gear to adjust opening balances, copy the original back to What if, promote a draft, start empty on a Monday, import or reload the sample. Replacing the original is explicit. The last edit can be undone until reload. Cancel a dialog or press Escape to discard edits. While replaying a change, Cancel keeps the last finished plan.
 
-## Acceptance scenarios
+[Phone view](docs/phone.png)
 
-Test six- and eighteen-decimal tokens, a late deposit, an expired quote and a reverted action. Compare the calendar with on-chain reads after every simulated day. The original future stays intact on edit and reload.
+## Persistence, privacy and recovery
 
-Read the [engineering brief](BUILD.md) for milestones and release criteria. This is a simulated environment for local fixtures. Never supply keys, personal data or funds.
+Plans are saved as version 2 JSON under the origin-local key `pocket-futures`. No identity or cloud account is used. Storage is unencrypted, shared by tabs in the same profile and origin, and last writer wins. Separate profiles for separate users. Simulation results are recalculated at load.
+
+- **Export** downloads both sets of inputs. Name and ID replacement is on by default. Dates, amounts, tokens and quotes remain identifiable. Uncheck it to make a full backup. The sample shortcut relies on the original invoice ID, so use the editor after a redacted import.
+- **Settings → Import a backup** accepts at most 64 KiB. A validated version 1 single plan becomes independent original and draft plans. See [the upgrade fixture](fixtures/v1.json). A version 2 backup includes the selected day, token and future. Unknown fields, versions and invalid amounts are rejected. A rejected import keeps the open plan.
+- If the local save cannot be read, download the unreadable data from the recovery dialog before replacing it. Import a known-good backup or load the sample. To recover manually, correct a copy against the fixture, then import the copy. Temporary sample mode leaves unreadable data in place.
+- The local save indicator opens cleanup controls. **Clear local data** deletes this app's key. Reload for a fresh start. Delete downloaded backups separately. If browser storage is blocked, use file export before closing.
+- Stop the server with Ctrl+C. Removing `dist` and `node_modules` clears generated files. It does not affect saved plans.
+
+## Checks
+
+```sh
+npm test
+npm run verify
+npm run bench
+```
+
+The Node suite includes the original [smoke test](test/baseline.test.mjs), model tests, the Friday scenario and mined transaction tests. The test runner exits after all assertions complete to avoid waiting on idle library timers. Build recompiles the contract and checks the generated artifact, then bundles the UI and EVM worker. Verify runs the tests, build and Chromium journeys. Bench uses the built output and the maximum-size recurring plan. To regenerate the screenshots after a build, run `node scripts/journey.mjs --illustrate`.
+
+The Cloudflare test image includes the Chromium revision for pinned Playwright. Elsewhere provision that revision first with `npx playwright install chromium` in a disposable test environment. Never run a browser against untrusted content with sandboxing disabled. The local journey only opens the loopback product.
+
+## Troubleshooting
+
+- Missing modules or bytecode mismatch after a dependency change? Restore both pinned manifests and run a clean install. For intentional Solidity edits run `npm run compile`, inspect `src/fixture.mjs`, then verify.
+- A blank page usually means the server has no build. Run the build and serve from the project root. If an extension blocks local workers, use a clean profile with module workers enabled.
+- A simulation timeout stops the worker. Retry or reduce the number of repeats. No incomplete result is committed. A red **Reverted** action is a mined result. Expand it to see the reason.
+- The ribbon joins closing samples. Intraday deficits can be invisible in a closing balance. Check individual receipts and the ledger. No prices, liquidity, allowance checks, settlement delays or retries are inferred.
+
+Read [architecture](ARCHITECTURE.md), [verification notes and known issues](PROGRESS.md), [changes](CHANGELOG.md) and [the brief](BUILD.md).

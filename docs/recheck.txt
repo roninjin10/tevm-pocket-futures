@@ -1,0 +1,119 @@
+npm warn deprecated @types/minimatch@6.0.0: This is a stub types definition. minimatch provides its own type definitions, so you do not need this installed.
+npm warn deprecated @effect/schema@0.75.5: this package has been merged into the main effect package
+
+added 211 packages in 7s
+found 0 vulnerabilities
+audit exit 0
+
+> pocket-futures@0.1.0 build
+> node scripts/compile.mjs --check && node scripts/build.mjs
+
+Pocket runtime verified 1119 bytes 0.8.30+commit.73712a01.Emscripten.clang
+
+  dist/worker.js             1.8mb ⚠️
+  dist/app.js               67.5kb
+  dist/app.js.LEGAL.txt      2.2kb
+  dist/worker.js.LEGAL.txt   1.8kb
+
+⚡ Done in 487ms
+Chromium 156.0.8078.4 Node v24.22.2 linux x64
+Initial calendar 1360 2959 ms
+Pocket Futures
+Planner
+Compare
+Ledger
+Saved locally
+Export
+June 14 – 20, 2027
+Original
+What if
+Add action
+Friday closing balance
+1,250.00
+$
+USDC
+USDC
+WETH
+250.00 since Monday open
+Mon
+14
+Tue
+15
+Wed
+16
+Thu
+17
+Fri
+18
+Sat
+19
+Sun
+20
+Friday, June 18
+3 actions
+Design invoice
+9:00 AM
+·
+Income
++1,800.00 USDC
+Cleared
+Apartment rent
+12:00 PM
+·
+Payment
+−1,400.00 USDC
+Cleared
+Studio subscription
+4:00 PM
+·
+Weekly
+−0.008 WETH
+Cleared
+Add action
+What if your invoice is late?
+
+Move Design invoice to Monday and check if Friday’s payments still clear.
+
+Move to Monday
+Day summary
+View ledger
+Asset
+Before
+After
+$
+USDC
+850.00
+1,250.00
+WETH
+0.55
+0.542
+Local Tevm simulation · No real funds
+Undo last edit
+Load sample
+Import backup
+
+Choose a Pocket Futures JSON file up to 64 KiB. A valid backup replaces both schedules after replay.
+
+Cancel
+Import and replay
+Sample loaded
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Unreadable/. Input:
+
+''
+
+    at journey (file:///work/app/scripts/journey.mjs:120:12)
+    at async file:///work/app/scripts/journey.mjs:155:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: /Unreadable/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.22.2
+illustration journey exit 1

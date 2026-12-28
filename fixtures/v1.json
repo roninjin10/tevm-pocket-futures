@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "plan": {
+    "start": "2027-06-14",
+    "opening": {"USDC":"52.123456", "WETH":"0.000000000000000001"},
+    "actions": [
+      {"id":"legacy","label":"Legacy bill","kind":"payment","day":4,"time":"12:00","token":"USDC","amount":"1.2","repeat":"weekly"}
+    ]
+  }
+}

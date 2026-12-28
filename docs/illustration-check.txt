@@ -1,0 +1,159 @@
+npm warn deprecated @types/minimatch@6.0.0: This is a stub types definition. minimatch provides its own type definitions, so you do not need this installed.
+npm warn deprecated @effect/schema@0.75.5: this package has been merged into the main effect package
+
+added 211 packages in 13s
+
+> pocket-futures@0.1.0 build
+> node scripts/compile.mjs --check && node scripts/build.mjs
+
+Pocket runtime verified 1119 bytes 0.8.30+commit.73712a01.Emscripten.clang
+
+  dist/worker.js             1.8mb ⚠️
+  dist/app.js               67.5kb
+  dist/app.js.LEGAL.txt      2.2kb
+  dist/worker.js.LEGAL.txt   1.8kb
+
+⚡ Done in 896ms
+Chromium 156.0.8078.4 Node v24.22.2 linux x64
+Initial calendar 1360 4622 ms
+Passed 1360 invoice, mined revert, comparison, reload, Monday, ledger and export, recurrence, reset, empty, sample, import
+Initial calendar 390 3999 ms
+Pocket Futures
+Planner
+Compare
+Ledger
+Compare futures
+Reset what if
+Add action
+Monday, June 21
+Previous week
+Mon
+21
+Tue
+22
+Wed
+23
+Thu
+24
+Fri
+25
+Sat
+26
+Sun
+27
+Your day changed
+
+Design invoice added.
+
++1,400.00 USDC
+0.00 WETH
+change at close
+Changed dates
+Fri, Jun 18
+Sat, Jun 19
+Sun, Jun 20
+Mon, Jun 21
+Tue, Jun 22
+Wed, Jun 23
+Thu, Jun 24
+Fri, Jun 25
+Sat, Jun 26
+Sun, Jun 27
+Original
+Open in planner
+Asset
+Before
+After
+$
+USDC
+1,250.00
+1,250.00
+WETH
+0.542
+0.542
+
+No actions scheduled.
+
+What if
+Open in planner
+Asset
+Before
+After
+$
+USDC
+850.00
+2,650.00
+WETH
+0.542
+0.542
+Design invoice
+9:00 AM
+·
+Income
++1,800.00 USDC
+Cleared
+Local Tevm simulation · No real funds
+Undo last edit
+Load sample
+Saved to What if
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Apartment rent no longer clears/. Input:
+
+'Your day changed\n' +
+  '\n' +
+  'Design invoice added.\n' +
+  '\n' +
+  '+1,400.00 USDC\n' +
+  '0.00 WETH\n' +
+  'change at close\n' +
+  'Changed dates\n' +
+  'Fri, Jun 18\n' +
+  'Sat, Jun 19\n' +
+  'Sun, Jun 20\n' +
+  'Mon, Jun 21\n' +
+  'Tue, Jun 22\n' +
+  'Wed, Jun 23\n' +
+  'Thu, Jun 24\n' +
+  'Fri, Jun 25\n' +
+  'Sat, Jun 26\n' +
+  'Sun, Jun 27'
+
+    at journey (file:///work/app/scripts/journey.mjs:80:10)
+    at async file:///work/app/scripts/journey.mjs:165:28 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Your day changed\n' +
+    '\n' +
+    'Design invoice added.\n' +
+    '\n' +
+    '+1,400.00 USDC\n' +
+    '0.00 WETH\n' +
+    'change at close\n' +
+    'Changed dates\n' +
+    'Fri, Jun 18\n' +
+    'Sat, Jun 19\n' +
+    'Sun, Jun 20\n' +
+    'Mon, Jun 21\n' +
+    'Tue, Jun 22\n' +
+    'Wed, Jun 23\n' +
+    'Thu, Jun 24\n' +
+    'Fri, Jun 25\n' +
+    'Sat, Jun 26\n' +
+    'Sun, Jun 27',
+  expected: /Apartment rent no longer clears/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.22.2
+illustration exit 1
+total 520
+-rw-r--r-- 1 root root   4369 Dec 28 01:11 checks.txt
+-rw-r--r-- 1 root root 123519 Dec 28 01:12 comparison.png
+-rw-r--r-- 1 root root   2796 Dec 28 01:12 illustration-check.txt
+-rw-r--r-- 1 root root 139297 Dec 28 01:12 phone.png
+-rw-r--r-- 1 root root   2075 Dec 28 01:11 recheck.txt
+-rw-r--r-- 1 root root 244421 Dec 28 01:12 week.png

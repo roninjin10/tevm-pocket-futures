@@ -1,0 +1,158 @@
+v24.22.2
+11.19.1
+npm warn deprecated @types/minimatch@6.0.0: This is a stub types definition. minimatch provides its own type definitions, so you do not need this installed.
+npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated @effect/schema@0.75.5: this package has been merged into the main effect package
+
+added 222 packages in 8s
+
+> pocket-futures@0.1.0 verify
+> npm test && npm run build && node scripts/journey.mjs
+
+
+> pocket-futures@0.1.0 test
+> node --test --test-force-exit test/*.test.mjs
+
+✔ isolated Tevm clients execute bytecode and keep independent state (2365.19029ms)
+✔ daily calendar matches independent six- and eighteen-place closing balances (1909.112678ms)
+✔ quote expiry enforced in contract, exact deadline clears, revert leaves next action viable (953.652637ms)
+✔ a mutating eth_call is discarded, a mined write persists, clients and fresh runs are independent (1085.300337ms)
+✔ Friday rent is the first lost payment when the invoice arrives next Monday (3504.734746ms)
+✔ strict base-unit conversion preserves one wei and six decimal micros (1.030717ms)
+✔ two weeks, stable time ties, no mutation and finite occurrence cap (7.984309ms)
+✔ import rejects malformed shapes, oversized input and invalid dates before replay (1.127231ms)
+✔ v1 upgrade forks isolated copies and v2 reload leaves original intact (0.604898ms)
+✔ redaction replaces names and IDs consistently and keeps numeric inputs (1.418869ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12335.463819
+
+> pocket-futures@0.1.0 build
+> node scripts/compile.mjs --check && node scripts/build.mjs
+
+Pocket runtime verified 1119 bytes 0.8.30+commit.73712a01.Emscripten.clang
+
+  dist/worker.js             1.8mb ⚠️
+  dist/app.js               67.5kb
+  dist/app.js.LEGAL.txt      2.2kb
+  dist/worker.js.LEGAL.txt   1.8kb
+
+⚡ Done in 548ms
+Chromium 156.0.8078.4 Node v24.22.2 linux x64
+Initial calendar 1360 2931 ms
+Pocket Futures
+Planner
+Compare
+Ledger
+Saved locally
+Export
+June 14 – 20, 2027
+Original
+What if
+Add action
+Thursday closing balance
+0.55
+WETH
+USDC
+WETH
+0.20 since Monday open
+Mon
+14
+Tue
+15
+Wed
+16
+Thu
+17
+Fri
+18
+Sat
+19
+Sun
+20
+Thursday, June 17
+0 actions
+No actions scheduled
+
+Add an action to see how your balances change.
+
+Add an action
+What if your invoice is late?
+
+Move Design invoice to Monday and check if Friday’s payments still clear.
+
+Move to Monday
+Day summary
+View ledger
+Asset
+Before
+After
+$
+USDC
+850.00
+850.00
+WETH
+0.55
+0.55
+Local Tevm simulation · No real funds
+Load sample
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'0.55' !== '0.542'
+
+    at journey (file:///work/app/scripts/journey.mjs:57:12)
+    at async file:///work/app/scripts/journey.mjs:153:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '0.55',
+  expected: '0.542',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.2
+verify exit 1
+
+> pocket-futures@0.1.0 bench
+> node scripts/journey.mjs --max
+
+Chromium 156.0.8078.4 Node v24.22.2 linux x64
+Initial calendar 1280 13519 ms
+Passed 32 templates × 2 futures, 128 actions, 28 daily reads
+bench exit 0
+# npm audit report
+
+glob  9.0.0 - 13.0.7
+Severity: moderate
+Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal - https://github.com/advisories/GHSA-3g3m-2fjr-6pw4
+Depends on vulnerable versions of minimatch
+fix available via `npm audit fix`
+node_modules/glob
+  @tevm/ts-plugin  *
+  Depends on vulnerable versions of glob
+  Depends on vulnerable versions of minimatch
+  node_modules/@tevm/ts-plugin
+
+minimatch  7.0.0 - 11.0.7
+Severity: moderate
+minimatch has potential denial of service via globparts amplification - https://github.com/advisories/GHSA-g3hv-75wg-m249
+minimatch: minimatch.escape() output matches more or less than the literal input - https://github.com/advisories/GHSA-c859-jr93-m5j4
+fix available via `npm audit fix`
+node_modules/minimatch
+
+3 moderate severity vulnerabilities
+
+To address all issues, run:
+  npm audit fix
+audit exit 1
+15.0.17
+11.0.28
